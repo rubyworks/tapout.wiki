@@ -5,7 +5,7 @@ Getting started is easy a pie.
 
 First, install the MiniTest TAP-Y/J plugin, `minitap`.
 
-  $ gem install minitap
+    $ gem install minitap
 
 This will install `minitap`, `tapout`, `ansi` and `json` gems.
 
