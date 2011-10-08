@@ -59,16 +59,16 @@ We might also get a note entry. We'll should output that as given.
       end
 ```
 
-Just before a test is run, the #test method is called.
+Just before a test is run, the #start_test method is called.
 
 ```ruby
       # This is run before the status handlers.
-      def test(entry)
+      def start_test(entry)
       end
 ```
 
-After a test is run, one of five status handler with be called depending on the result
-of the test. If the the test passed than the `#pass` method is called.
+After a test is run, one of five status handlers will be called depending on the result
+of running the test. If the the test passed than the `#pass` method is called.
 
 ```ruby
       # Handle test with pass status.
@@ -78,7 +78,7 @@ of the test. If the the test passed than the `#pass` method is called.
       end
 ```
 
-Notice we called `super` here. The abstract class will keep a running list of each test for each status which we can use later. So that can ave us the trouble of doing it ourselves. It also makes the `#tally` helper method useful when we finally get to the end of the stream.
+Notice we called `super` here. The abstract class will keep a running list of each test for each status which we can use later. So that can ave us the trouble of doing it ourselves. It also makes the `#tally_message` helper method useful when we finally get to the end of the stream.
 
 ```ruby
       # Handle test with fail status.
@@ -87,7 +87,7 @@ Notice we called `super` here. The abstract class will keep a running list of ea
       end
 
       # Handle test with error status.
-      def err(entry)
+      def error(entry)
         super(entry)
       end
 ```
@@ -111,7 +111,16 @@ Skip on the other hand is a sort of place holder. There are *pending* tests, tha
         super(entry)
       end
 ```
-When a test case is completed the the `#finish_suite` method gets called. The entry argument here is the same as it was for `#start_suite`.
+
+After the status method is called, the `#finish_test` method is called.
+
+```ruby
+      # This is run before the status handlers.
+      def finish_test(entry)
+      end
+```
+
+When a test case is completed the the `#finish_case` method gets called. The entry argument here is the same as it was for `#start_case`.
 
 ```ruby
       # When a test case is complete.
@@ -119,14 +128,15 @@ When a test case is completed the the `#finish_suite` method gets called. The en
         puts "The #{entry['label']} case is complete!"
       end
 ```
+
 Now to finish up completely when the stream runs out.
 
 ```ruby
       # Handle footer.
       def finish_suite(entry)
         puts "Finished running tests in #{entry['time']} seconds."
-        puts tally(entry)
+        puts tally_message(entry)
       end
 ```
 
-Notice that we use the `#tally` helper method to print out the total counts for each status. You can of course handle this yourself, but the helper is convenient for common usage.
+Notice that we use the `#tally_message` helper method to print out the total counts for each status. You can of course handle this yourself, but the helper is convenient for common usage.
