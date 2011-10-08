@@ -1,4 +1,5 @@
-Welcome to the tapout wiki!
+# TAPOUT User Guide
 
-* Get a [[Quick Start]].
-* Learn [[How to Write a Reporter]].
+* Get a [[Quick Start]]
+* Learn [[How to Write a Reporter]]
+* Read the [[Specification]]
