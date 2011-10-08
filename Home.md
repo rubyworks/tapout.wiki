@@ -1,12 +1,12 @@
 # TapOut User Guide
 
-## Utilizing
+## Using
 
 * Get a [[Quick Start]]
 * Learn [[How to Write a Reporter]]
 * Read the TAP-Y/J [[Specification]]
 
-## Contributing
+## Helping Out
 
 There are a number of ways in which you can contribute to TapOut.
 
