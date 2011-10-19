@@ -9,14 +9,14 @@ First, install the MiniTest TAP-Y/J plugin, `minitap`.
 
 This will install `minitap`, `tapout`, `ansi` and `json` gems.
 
-Second add this bit of code to your test helper script:
+Second, add this bit of code to your test helper script:
 
 ```ruby
     require 'minitap'
     MiniTest::Unit.runner = MiniTest::TapY.new
 ```
 
-Now when you run your tests, TAP-Y will be the output. If you want to make the output selectable one way to do is it wrap the above in an environment variable condition, e.g.
+Now when you run your tests, TAP-Y will be the output. If you want to make the output selectable, one way to do it is to wrap the above in an environment variable condition, e.g.
 
 ```ruby
     if ENV['rpt'] != 'default'
@@ -25,22 +25,22 @@ Now when you run your tests, TAP-Y will be the output. If you want to make the o
     end
 ```
 
-Now the fun part. To get anyone of the cool tapout report formats, simply pipe the output to the tapout command line tool with the report format name as an argument.
+Now the fun part. To get anyone of the cool tapout report formats, simply pipe the output to the `tapout` command line tool with the report format name as an argument.
 
     $ ruby test/exmaple_test.rb | tapout progress
 
-If you don't supply a report format name, the traditional `dotprogress` reporter will be used.
+If you don't supply a report format name, the traditional `dot` reporter will be used.
 Use `tapout --help` to get a list of available report formats.
 
-You can use tapout with Rake's test task as well, just be sure to use the `-q` option to remove extraneous output.
+You can use `tapout` with Rake's test task as well, just be sure to use the `-q` option to remove extraneous output.
 
     $ rake -q test | tapout
 
-Of course you probably want to pass the output to tapout automatically. Thankfully Rake's test task allows us to append to the command the runs the test using `TESTOPTS` environment variable.
+Of course you probably want to pass the output to tapout automatically. Thankfully Rake's test task allows us to append to the command that runs the test using `TESTOPTS` environment variable.
 
     $ TESTOPTS="| tapout" rake -q test
 
-Or in the task's definition itself:
+Or in the task's definition itself using the `options` setting:
 
 ```ruby
     Rake::TestTask.new do |t|
