@@ -9,6 +9,10 @@ to JSON to get the equivalent TAP-J format. TAP-J documents follow all the
 same feild rules as TAP-Y, but are represented as a stream of JSON 
 documents, one per line, instead of YAML documents.
 
+## Revision
+
+This document describes **Revision 4** of the specification.
+
 ## Structure
 
 TAP-Y is a plain YAML stream format. Only YAML core types are used: 
@@ -32,7 +36,7 @@ document.
     start: 2011-10-10 12:12:32
     count: 2
     seed: 32154
-    rev: 2
+    rev: 4
 ```
 
 The `start` field marks the date and time testing began. It MUST be
@@ -107,6 +111,8 @@ Here is an example of a passing unit document.
       file: lib/foo.rb
       line: 11..13
       code: Foo#*
+    stdout: ''
+    stderr: ''
     time: 0.01
 ```
 
@@ -117,15 +123,15 @@ the setup for the unit test.
 
 Tests SHOULD also give an `expected` and `returned` value, if relavent
 to the nature of the test. For example, the most common test assertion is
-equality, e.g. <code>assert_equal(4,3)</code>, so `expected` would be `3` and
-`returned` woudl be `4`. Although desirable this can be a difficult piece
-of information for a test framework to provide, so it is the most often
+equality, e.g. `assert_equal(4,3)`, so `expected` would be `3` and
+`returned` would be `4`. Although desirable this can be a difficult piece
+of information for some test frameworks to provide, so it is the most often
 omitted.
 
-A unit SHOULD also have a `file` and `line` number for source file location.
+A test SHOULD also have a `file` and `line` number for source file location.
 This is the location of the test definition itself.
 
-A unit SHOULD provide the line of `source` code for the test.
+A test SHOULD provide the line of `source` code for the test.
 This will be the line of code that `file` and `line` number references.
 Unlike `snippet` lines, the source line should be stripped of whitespace.
 
@@ -140,8 +146,11 @@ be among them.
 fields: `file`, `line` and `code`. Where `file` specifies the source file being
 targeted by the test, `line` specifies the line number, range of line
 numbers (e.g. `1..4`) or an array of such, and `code` specifices the
-language construct being targeted. For example, `code` might be `Foo#bar`
+language construct being targeted. For example, for Ruby `code` might be `Foo#bar`
 if the test targets the `bar` method of the `Foo` class.
+
+The `stdout` and `stderr` fields contain any output produced while running
+the test.
 
 The `time` is the number of seconds that have elapsed since the
 the suite start time.
