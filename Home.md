@@ -3,8 +3,8 @@
 ## Using
 
 * Get a [[Quick Start]]
+* Read the [[TAP-Y/J Specification]]
 * Learn [[How to Write a Reporter]]
-* Read the TAP-Y/J [[Specification]]
 
 ## Helping Out
 
