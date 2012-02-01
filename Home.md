@@ -1,4 +1,4 @@
-# TapOut User Guide
+# TAPOUT User Guide
 
 ## Using
 
