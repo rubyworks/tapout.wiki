@@ -8,7 +8,7 @@
 
 ## Helping Out
 
-There are a number of ways in which you can contribute to TapOut.
+There are a number of ways in which you can contribute to TAPOUT.
 
 * Improve an existing reporter
 * Create a new reporter
