@@ -1,12 +1,7 @@
 # TAPOUT User Guide
 
 TAPOUT is a TAP handler which supports TAP-Y/J as well as traditional TAP streams.
-
 TAP-Y/J is a modernization of TAP using pure YAML/JSON streams.
-Traditional TAP has less detail than TAP-Y/J, but it can still be translated
-with fairly good results. TAPOUT includes a TAP adapter to handle the
-translation transparently. Currently TAPOUT supports TAP v12 with minor
-some limitations.
 
 ## Using
 
