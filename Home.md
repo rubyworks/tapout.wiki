@@ -6,6 +6,12 @@
 * Read the [[TAP-Y/J Specification]]
 * Learn [[How to Write a Reporter]]
 
+## Supporting Tools
+
+* [MiniTap](http://rubyworks.github.com/minitap)
+* [RSpec-OnTap](http://rubyworks.github.com/rspec-ontap)
+* [RubyTest](http://rubyworks.github.com/rubytest)
+
 ## Helping Out
 
 There are a number of ways in which you can contribute to TAPOUT.
