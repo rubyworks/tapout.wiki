@@ -3,6 +3,8 @@
 TAPOUT is a TAP handler which supports TAP-Y/J as well as traditional TAP streams.
 TAP-Y/J is a modernization of TAP using pure YAML/JSON streams.
 
+![RSpec-On-Tap](http://rubyworks.github.com/tapout/assets/images/rspec-ontap.jpg)
+
 ## Using
 
 * Get a [[Quick Start]]
