@@ -1,17 +1,18 @@
 # TAPOUT User Guide
 
 TAPOUT is a TAP handler which supports TAP-Y/J as well as traditional TAP streams.
+
 TAP-Y/J is a modernization of TAP using pure YAML/JSON streams.
 
-![RSpec-On-Tap](http://rubyworks.github.com/tapout/assets/images/rspec-ontap.jpg)
+![example using rspec-ontap](http://rubyworks.github.com/tapout/assets/images/rspec-ontap.jpg)
 
-## Using
+## Hows and Whys
 
 * Get a [[Quick Start]]
-* Read the [[TAP-Y/J Specification]]
+* Understand the [[TAP-Y/J Specification]]
 * Learn [[How to Write a Reporter]]
 
-## Supporting Tools
+## Producers
 
 * [MiniTap](http://rubyworks.github.com/minitap)
 * [RSpec-OnTap](http://rubyworks.github.com/rspec-ontap)
