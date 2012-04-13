@@ -27,7 +27,7 @@ Now when you run your tests, TAP-Y will be the output. If you want to make the o
 
 Now the fun part. To get anyone of the cool tapout report formats, simply pipe the output to the `tapout` command line tool with the report format name as an argument.
 
-    $ ruby test/exmaple_test.rb | tapout progress
+    $ ruby test/example_test.rb | tapout progress
 
 If you don't supply a report format name, the traditional `dot` reporter will be used.
 Use `tapout --help` to get a list of available report formats.
