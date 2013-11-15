@@ -1,7 +1,7 @@
 # Quick Start Guide
 
 If you are currently using Minitest, the test framework that ships with Ruby, then you are in luck.
-Getting started is easy a pie. (Note, for Minitest 4 or older see special section below.)
+Getting started is easy as pie. (Note, for Minitest 4 or older see special section below.)
 
 First, install the Minitest TAP-Y/J plugin, [Minitap](https://github.com/rubyworks/minitap). This will install [minitap](https://rubygems.org/gems/minitap), [tapout](https://rubygems.org/gems/tapout), [ansi](https://rubygems.org/gems/ansi) and [json](https://rubygems.org/gems/json) gems.
 
@@ -23,9 +23,10 @@ If you don't supply a report format name, the traditional `dot` reporter will be
 Use `tapout --help` to get a list of available report formats.
 
 
-## For MiniTest 4 or Older
+## For Minitest 4 or Older
 
-First, install the MiniTest TAP-Y/J plugin, `minitap`. This will install `minitap`, `tapout`, `ansi` and `json` gems.
+First, install the Minitest TAP-Y/J plugin, [Minitap](https://github.com/rubyworks/minitap). This will install [minitap](https://rubygems.org/gems/minitap), [tapout](https://rubygems.org/gems/tapout), [ansi](https://rubygems.org/gems/ansi) and [json](https://rubygems.org/gems/json) gems.
+
 
     $ gem install minitap -v 0.4.1
 
