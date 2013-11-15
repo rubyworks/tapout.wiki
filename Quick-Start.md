@@ -1,13 +1,37 @@
 # Quick Start Guide
 
 If you are currently using MiniTest, the test framework that ships with Ruby, then you are in luck.
-Getting started is easy a pie.
+Getting started is easy a pie. (Note, for Minitest 4 or older see special section below.)
 
-First, install the MiniTest TAP-Y/J plugin, `minitap`.
+First, install the MiniTest TAP-Y/J plugin, `minitap`. This will install `minitap`, `tapout`, `ansi` and `json` gems.
 
     $ gem install minitap
 
-This will install `minitap`, `tapout`, `ansi` and `json` gems.
+Or, of course, add it to your Gemfile.
+
+    gem "minitap", "~> 0.4"
+
+Then run your tests with the `--tapy` or `--tapj` option.
+
+    $ ruby -Ilib test/runner.rb - --tapy
+
+Now the fun part. To get anyone of the cool tapout report formats, simply pipe the output to the `tapout` command line tool with the report format name as an argument.
+
+    $ ruby test/example_test.rb - --tapy | tapout progress
+
+If you don't supply a report format name, the traditional `dot` reporter will be used.
+Use `tapout --help` to get a list of available report formats.
+
+
+## For MiniTest 4 or Older
+
+First, install the MiniTest TAP-Y/J plugin, `minitap`. This will install `minitap`, `tapout`, `ansi` and `json` gems.
+
+    $ gem install minitap -v 0.4.1
+
+Or, of course, add it to your Gemfile.
+
+    gem "minitap", "~> 0.4"
 
 Second, add this bit of code to your test helper script:
 
@@ -31,6 +55,9 @@ Now the fun part. To get anyone of the cool tapout report formats, simply pipe t
 
 If you don't supply a report format name, the traditional `dot` reporter will be used.
 Use `tapout --help` to get a list of available report formats.
+
+
+## Using Minitap with Rake
 
 You can use `tapout` with Rake's test task as well, just be sure to use the `-q` option to remove extraneous output.
 
