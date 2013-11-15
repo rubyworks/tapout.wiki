@@ -1,0 +1,54 @@
+# Quick Start with Minitest 4
+
+First, install the Minitest TAP-Y/J plugin, [Minitap](https://github.com/rubyworks/minitap). Be sure to install version 0.4.x, which is designed to work with Minitest 4 series. In addition to [minitap](https://rubygems.org/gems/minitap) this will install [tapout](https://rubygems.org/gems/tapout), [ansi](https://rubygems.org/gems/ansi) and [json](https://rubygems.org/gems/json) gems.
+
+    $ gem install minitap -v 0.4.1
+
+Or, of course, add it to your Gemfile.
+
+    gem "minitap", "~> 0.4"
+
+Second, add this bit of code to your test helper script:
+
+```ruby
+    require 'minitap'
+    MiniTest::Unit.runner = MiniTest::TapY.new
+```
+
+Now when you run your tests, TAP-Y will be the output. If you want to make the output selectable, one way to do it is to wrap the above in an environment variable condition, e.g.
+
+```ruby
+    if ENV['rpt'] != 'default'
+      require 'minitap'
+      MiniTest::Unit.runner = MiniTest::TapY.new
+    end
+```
+
+Now the fun part. To get any one of the cool tapout report formats, simply pipe the output to the `tapout` command line tool with the report format name as an argument.
+
+    $ ruby test/example_test.rb | tapout progress
+
+If you don't supply a report format name, the traditional `dot` reporter will be used.
+Use `tapout --help` to get a list of available report formats.
+
+
+## Using Minitap 4 with Rake
+
+You can use `tapout` with Rake's test task as well, just be sure to use the `-q` option to remove extraneous output.
+
+    $ rake -q test | tapout
+
+Of course you probably want to pass the output to tapout automatically. Thankfully Rake's test task allows us to append to the command that runs the test using `TESTOPTS` environment variable.
+
+    $ TESTOPTS="| tapout" rake -q test
+
+Or in the task's definition itself using the `options` setting:
+
+```ruby
+    Rake::TestTask.new do |t|
+      t.libs << "test"
+      t.test_files = FileList['test/test*.rb']
+      t.verbose = false
+      t.options = "| tapout"
+    end
+```
