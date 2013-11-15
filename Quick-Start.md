@@ -25,41 +25,6 @@ If you don't supply a report format name, the traditional `dot` reporter will be
 Use `tapout --help` to get a list of available report formats.
 
 
-## For Minitest 4 or Older
-
-First, install the Minitest TAP-Y/J plugin, [Minitap](https://github.com/rubyworks/minitap). This will install [minitap](https://rubygems.org/gems/minitap), [tapout](https://rubygems.org/gems/tapout), [ansi](https://rubygems.org/gems/ansi) and [json](https://rubygems.org/gems/json) gems.
-
-
-    $ gem install minitap -v 0.4.1
-
-Or, of course, add it to your Gemfile.
-
-    gem "minitap", "~> 0.4"
-
-Second, add this bit of code to your test helper script:
-
-```ruby
-    require 'minitap'
-    MiniTest::Unit.runner = MiniTest::TapY.new
-```
-
-Now when you run your tests, TAP-Y will be the output. If you want to make the output selectable, one way to do it is to wrap the above in an environment variable condition, e.g.
-
-```ruby
-    if ENV['rpt'] != 'default'
-      require 'minitap'
-      MiniTest::Unit.runner = MiniTest::TapY.new
-    end
-```
-
-Now the fun part. To get any one of the cool tapout report formats, simply pipe the output to the `tapout` command line tool with the report format name as an argument.
-
-    $ ruby test/example_test.rb | tapout progress
-
-If you don't supply a report format name, the traditional `dot` reporter will be used.
-Use `tapout --help` to get a list of available report formats.
-
-
 ## Using Minitap with Rake
 
 You can use `tapout` with Rake's test task as well, just be sure to use the `-q` option to remove extraneous output.
