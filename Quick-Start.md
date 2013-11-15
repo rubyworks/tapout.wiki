@@ -9,7 +9,7 @@ First, install the MiniTest TAP-Y/J plugin, `minitap`. This will install `minita
 
 Or, of course, add it to your Gemfile.
 
-    gem "minitap", "~> 0.4"
+    gem "minitap", "~> 0.5"
 
 Then run your tests with the `--tapy` or `--tapj` option.
 
