@@ -27,21 +27,32 @@ Use `tapout --help` to get a list of available report formats.
 
 ## Using Minitap with Rake
 
-You can use `tapout` with Rake's test task as well, just be sure to use the `-q` option to remove extraneous output.
+You can use `tapout` with Rake's test task, you need to instruct Rake to use TAP-Y/J output. This can be done with the `TESTOPTS` environment variable. Also you need to make sure that Rake suppresses all extraneous output. This can be done with the `-q` flag.
 
-    $ rake -q test | tapout
+    $ TESTOPTS="- --tapy" rake -q test
 
-Of course you probably want to pass the output to tapout automatically. Thankfully Rake's test task allows us to append to the command that runs the test using `TESTOPTS` environment variable.
+Most likely you want to pass the output to tapout automatically. Thankfully Rake's test task allows us to append a piped command to the `TESTOPTS` environment variable.
 
-    $ TESTOPTS="| tapout" rake -q test
+    $ TESTOPTS="- --tapy | tapout" rake -q test
 
-Or in the task's definition itself using the `options` setting:
+Of course, who want to type this all the time. Instead we can modify the options in the Rakefile:
 
 ```ruby
     Rake::TestTask.new do |t|
+      t.libs << "lib"
       t.libs << "test"
       t.test_files = FileList['test/test*.rb']
       t.verbose = false
-      t.options = "| tapout"
+      t.options = "- --tapy | tapout"
     end
 ```
+
+The `verbose` property serves the same purpose as `-q` on the command line and the `options` property is the same as the `TESTOPTS` environment variable. In order to adjust the tapout format you could use a `ENV['rpt']`, e.g.
+
+      t.options = "- --tapy | tapout #{ENV['rpt']}"
+
+Then on the command line:
+
+    $ rpt=progress rake test
+
+There's probably a number of ways to approach this problem. If you have any alternative suggestions, please let us know!
