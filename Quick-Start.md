@@ -38,18 +38,20 @@ Most likely you want to pass the output to tapout automatically. Thankfully Rake
 Of course, who want to type this all the time. Instead we can modify the options in the Rakefile:
 
 ```ruby
-    Rake::TestTask.new do |t|
-      t.libs << "lib"
-      t.libs << "test"
-      t.test_files = FileList['test/test*.rb']
-      t.verbose = false
-      t.options = "- --tapy | tapout"
-    end
+  Rake::TestTask.new do |t|
+    t.libs << "lib"
+    t.libs << "test"
+    t.test_files = FileList['test/test*.rb']
+    t.verbose = false
+    t.options = "- --tapy | tapout"
+  end
 ```
 
 The `verbose` property serves the same purpose as `-q` on the command line and the `options` property is the same as the `TESTOPTS` environment variable. In order to adjust the tapout format you could use a `ENV['rpt']`, e.g.
 
-      t.options = "- --tapy | tapout #{ENV['rpt']}"
+```ruby
+    t.options = "- --tapy | tapout #{ENV['rpt']}"
+```
 
 Then on the command line:
 
