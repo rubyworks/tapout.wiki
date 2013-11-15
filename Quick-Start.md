@@ -1,9 +1,9 @@
 # Quick Start Guide
 
-If you are currently using MiniTest, the test framework that ships with Ruby, then you are in luck.
+If you are currently using Minitest, the test framework that ships with Ruby, then you are in luck.
 Getting started is easy a pie. (Note, for Minitest 4 or older see special section below.)
 
-First, install the MiniTest TAP-Y/J plugin, `minitap`. This will install `minitap`, `tapout`, `ansi` and `json` gems.
+First, install the Minitest TAP-Y/J plugin, [Minitap](https://github.com/rubyworks/minitap). This will install `minitap`, `tapout`, `ansi` and `json` gems.
 
     $ gem install minitap
 
