@@ -76,8 +76,8 @@ The case document SHOULD provide a `label` that is a free-form string
 describing the nature of the test case.
 
 The `level` field is used to notate sub-case heiararchies. By default the
-value is assumed to be `0`, which means the case is not a subcase. If `1`
-than the it indicates that the case is a subcase of the previous zero-level
+value is assumed to be `0`, which means the case is not a subcase. If `1`,
+it indicates that the case is a subcase of the previous zero-level
 case, and so on for higher levels. Subcases should proceed sequentially.
 If a case contains both tests and subcases, the tests must come first in the
 document stream.
