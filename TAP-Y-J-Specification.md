@@ -68,8 +68,8 @@ The `case` type indicates the start of a test case.
     level: 0
 ```
 
-The case document MAY provide a `class` which is a label for the
-typ of test case. For example, a test framwework that uses Gherkin
+The case document MAY provide a `subtype` which is a label for the
+type of test case. For example, a test framwework that uses Gherkin
 nomenclature would classify a test case as a "feature".
 
 The case document SHOULD provide a `label` that is a free-form string
