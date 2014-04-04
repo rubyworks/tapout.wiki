@@ -1,5 +1,7 @@
 # Quick Start Guide
 
+## With Minitest
+
 *For Minitest 4 please see [[Quick Start with Minitest 4]].*
 
 If you are currently using Minitest, the test framework that ships with Ruby, then you are in luck.
