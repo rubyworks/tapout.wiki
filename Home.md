@@ -16,7 +16,7 @@ TAP-Y/J is a modernization of TAP using pure YAML/JSON streams.
 
 ## Producers
 
-* [MiniTap](http://rubyworks.github.com/minitap) - Add-on reporters for MiniTest
+* [Minitap](http://rubyworks.github.com/minitap) - Add-on reporters for Minitest
 * [Test::Unit::Runner::Tap](https://github.com/test-unit/test-unit-runner-tap) - Add-on reporters for Test::Unit 2.x
 * [RSpec-OnTap](http://rubyworks.github.com/rspec-ontap) - Formatters for RSpec
 * [RubyTest](http://rubyworks.github.com/rubytest) - Test Framework with built-in support
