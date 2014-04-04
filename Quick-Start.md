@@ -35,7 +35,7 @@ Most likely you want to pass the output to tapout automatically. Thankfully Rake
 
     $ TESTOPTS="- --tapy | tapout" rake -q test
 
-Of course, who want to type this all the time. Instead we can modify the options in the Rakefile:
+Of course, who wants to type this all the time. Instead we can modify the options in the Rakefile:
 
 ```ruby
   Rake::TestTask.new do |t|
