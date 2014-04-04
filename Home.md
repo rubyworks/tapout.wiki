@@ -8,10 +8,10 @@ TAP-Y/J is a modernization of TAP using pure YAML/JSON streams.
 
 ## Hows and Whys
 
-* Get a [[Quick Start]]
-* [[Tapout on Rails]]
-* Understand the [[TAP-Y/J Specification]]
-* Learn [[How to Write a Reporter]]
+* [[Quick Start]]
+* [[Tapout on Rails|Quick-Start#tapout-on-rails]]
+* [[TAP-Y/J Specification]]
+* [[How to Write a Reporter]]
 
 ## Producers
 
