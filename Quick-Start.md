@@ -25,7 +25,7 @@ If you don't supply a report format name, the traditional `dot` reporter will be
 Use `tapout --help` to get a list of available report formats.
 
 
-## Using Minitap with Rake
+## With Rake
 
 You can use `tapout` with Rake's test task, you need to instruct Rake to use TAP-Y/J output. This can be done with the `TESTOPTS` environment variable. Also you need to make sure that Rake suppresses all extraneous output. This can be done with the `-q` flag.
 
