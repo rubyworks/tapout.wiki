@@ -72,7 +72,7 @@ One work around for this, offered up by @abinoam, is to shell-out the Rails Rake
 desc "Run 'rake test' through tapout"
 task :tapout, [:reporter] do |t, args|
   reporter = args.reporter || "runtime"
-  sh "TESTOPTS='- --tapy' bin/rake -q test | tapout #{reporter}"
+  sh "RAILS_ENV='test' TESTOPTS='- --tapy' bin/rake -q test | tapout #{reporter}"
 end
 ```
 
