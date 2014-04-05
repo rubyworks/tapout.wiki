@@ -11,7 +11,11 @@ First, install the Minitest TAP-Y/J plugin, [Minitap](https://github.com/rubywor
 
 Or, of course, add it to your Gemfile.
 
+```ruby
     gem "minitap", "~> 0.5"
+```
+
+Don't forget to `bundle install`.
 
 Then run your tests with the `--tapy` or `--tapj` option.
 
