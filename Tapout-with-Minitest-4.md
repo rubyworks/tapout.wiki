@@ -1,4 +1,4 @@
-# Quick Start with Minitest 4
+# Tapout with Minitest 4
 
 First, install the Minitest TAP-Y/J plugin, [Minitap](https://github.com/rubyworks/minitap). Be sure to install version 0.4.x, which is designed to work with Minitest 4 series. In addition to [minitap](https://rubygems.org/gems/minitap) this will install [tapout](https://rubygems.org/gems/tapout), [ansi](https://rubygems.org/gems/ansi) and [json](https://rubygems.org/gems/json) gems.
 
