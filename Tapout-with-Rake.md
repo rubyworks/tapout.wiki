@@ -4,7 +4,7 @@ To use `tapout` with Rake's test task, you need to instruct Rake to use TAP-Y/J 
 
     $ TESTOPTS="- --tapy" rake -q test
 
-Most likely you want to pass the output to tapout automatically. Thankfully Rake's test task allows us to append a piped command to the `TESTOPTS` environment variable.
+Most likely you want to pass the output to tapout automatically. Conveniently Rake's test task allows us to append a piped command to the `TESTOPTS` environment variable.
 
     $ TESTOPTS="- --tapy | tapout" rake -q test
 
