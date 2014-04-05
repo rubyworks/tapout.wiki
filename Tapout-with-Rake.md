@@ -1,6 +1,6 @@
 # Tapout with Rake
 
-You can use `tapout` with Rake's test task, you need to instruct Rake to use TAP-Y/J output. This can be done with the `TESTOPTS` environment variable. Also you need to make sure that Rake suppresses all extraneous output. This can be done with the `-q` flag.
+To use `tapout` with Rake's test task, you need to instruct Rake to use TAP-Y/J output. This can be done with the `TESTOPTS` environment variable. Also you need to make sure that Rake suppresses all extraneous output. This can be done with the `-q` flag.
 
     $ TESTOPTS="- --tapy" rake -q test
 
