@@ -15,15 +15,15 @@ Or, of course, add it to your Gemfile.
 
 Then run your tests with the `--tapy` or `--tapj` option.
 
-    $ ruby -Ilib test/runner.rb - --tapy
+    $ ruby -Ilib test/example_test.rb - --tapy
 
 Now the fun part. To get any one of the cool tapout report formats, simply pipe the output to the `tapout` command line tool with the report format name as an argument.
 
-    $ ruby test/example_test.rb - --tapy | tapout progress
+    $ ruby -Ilib test/example_test.rb - --tapy | tapout progress
 
 If you don't supply a report format name, the traditional `dot` reporter will be used. Use `tapout --help` to get a list of available report formats.
 
-Of course you will usually want to run more than one test. A simple way to handle this is to add a test  runner script to your project. In this file simple require all the other tests to be run. For example, we might create a `test/runner.rb` script containing:
+Most likely your project will have more than one test file. A simple way to handle this is to add a test  runner script to your project. In this file simply require all the other tests to be run. For example, we might create a `test/runner.rb` script containing:
 
 ```ruby
 test_files = Dir.glob(File.join(File.dirname(__FILE__), '*_test.rb'))
@@ -36,3 +36,4 @@ Then all the test can be run simply enough with:
   $ ruby test/runner.rb - --tapy | tapout progress
 ```
 
+An alternative is to use Rake. See [[Tapout with Rake]] for more information.
