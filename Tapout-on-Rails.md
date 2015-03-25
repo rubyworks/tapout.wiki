@@ -20,10 +20,11 @@ Then run `bundle`.
 Bit of a mouthful huh? You could alias that in ~/.bash_profile:
 
     function tap {
-      RAILS_ENV=test bundle exec ruby $1 --tapy | bundle exec tapout progress
+      # can use progress, outline, pretty, turn ...
+      RAILS_ENV=test bundle exec ruby $* --tapy | bundle exec tapout pretty
     }
 
-Then just run `tap test/models/user_test.rb`
+Then you can run, for example, `tap test/models/user_test.rb` or `tap test/models/user_test.rb -n /login/`.
 
 ## Add a Rake task
 
